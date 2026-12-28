@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nepali, out loud</title>
+<meta name="description" content="Models that hear Nepali, say it, tell voices apart and carry it between scripts. By Apil Paudel.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nepali, out loud">
+<meta property="og:description" content="Models that hear Nepali, say it, tell voices apart and carry it between scripts. By Apil Paudel.">
+<meta property="og:url" content="https://paudel-apil.github.io/nepali-speech/">
+<meta property="og:image" content="https://paudel-apil.github.io/nepali-speech/preview.png">
+<link rel="canonical" href="https://paudel-apil.github.io/nepali-speech/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100a0c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600&family=Anek+Devanagari:wght@400;600&family=Anek+Gujarati:wght@600&family=Anek+Tamil:wght@600&family=Anek+Telugu:wght@600&family=Mukta+Mahee:wght@600&family=Rozha+One&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to the content</a>
+<div class="hero"><div class="bg" id="hero-art"></div><header class="bar"><a class="logo" href="#main" lang="ne" data-name>आवाज</a><nav aria-label="Main"><a href="#main#models">Models</a><a href="voices.html">Voices</a><a data-link="github" href="https://github.com/paudel-apil">GitHub</a></nav></header>
+<div class="lead"><h1>Nepali,<br>out loud</h1><p>Models that hear Nepali, say it, tell voices apart and carry it between scripts.</p><a class="btn" id="hero-go" href="#listen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg>Watch it listen</a></div></div>
+<main id="main">
+<nav class="four" id="models" aria-label="The four kinds of model">
+<a href="#listen"><span class="art" data-poster="sun"></span><span class="cap"><b>Listen</b><small>Speech recognition</small></span></a>
+<a href="#speak"><span class="art" data-poster="bol"></span><span class="cap"><b>Speak</b><small>Speech synthesis</small></span></a>
+<a href="#who"><span class="art" data-poster="ko"></span><span class="cap"><b>Who?</b><small>Speaker diarization</small></span></a>
+<a href="#write"><span class="art" data-poster="lekh"></span><span class="cap"><b>Write</b><small>Transliteration</small></span></a>
+</nav>
+
+<section id="listen" class="pad"><div class="in">
+<div class="head"><h2>Listen</h2><p>Press play and watch speech recognition write down spoken Nepali, word by word.</p></div>
+<div class="wave" id="wave" role="slider" tabindex="0" aria-label="Position in the recording" aria-valuemin="0" aria-valuemax="100"></div>
+<p class="heard" id="heard" lang="ne"></p>
+<div class="row"><button class="round" id="listen-play"></button><b class="time" id="listen-time"></b><span data-release="listen"></span></div>
+<p class="note" id="listen-note" hidden>A silent preview for now. The recording arrives with the model.</p>
+<div class="facts"><div><b>250+ hours</b><span>of Nepali speech it was fine-tuned on</span></div><div><b>0.1 seconds</b><span>to write down a three-second clip on a GPU</span></div></div>
+</div></section>
+
+<section id="speak" class="wine"><div class="bg" id="speak-art"></div><div class="desk">
+<h2>Speak</h2><p>Write a line in Nepali. Choose who says it, and how.</p>
+<div class="field"><label class="hide" for="line">A line in Nepali</label><textarea id="line" lang="ne" rows="1" maxlength="150" spellcheck="false"></textarea></div>
+<div class="voices" id="voices" role="radiogroup" aria-label="Voice"><a class="voice" href="voices.html"><i>+21</i><b>All voices</b></a></div>
+<div class="moods" id="moods" role="radiogroup" aria-label="Mood"></div>
+<div class="row"><button class="btn" id="say"></button><span data-release="speak"></span></div>
+<p class="note" id="say-note" aria-live="polite"></p>
+</div></section>
+
+<section id="who"><div class="in pad-x"><div class="head"><h2>Who?</h2><p>Diarization follows a conversation and works out who is speaking, and when. Each ribbon swells as its voice takes over.</p></div></div>
+<div class="ribbons" id="ribbons" role="slider" tabindex="0" aria-label="Position in the conversation" aria-valuemin="0" aria-valuemax="100"></div>
+<div class="in pad-x"><div class="row"><button class="round" id="who-play"></button><b class="time" id="who-time"></b><span data-release="who"></span></div>
+<div class="talk" id="talk"></div><p class="note" id="who-note" hidden>A sample conversation, shown silently. A real one, split by the model, will replace it.</p></div></section>
+
+<section id="write" class="wine pad"><div class="in">
+<div class="head"><h2>Write</h2><p>Type Nepali the way you text it and get Devanagari back. A second model works across many scripts.</p></div>
+<div class="pair"><div class="pen"><small>You type</small><p class="roman" id="roman"></p><small>Nepali model</small><p class="deva" id="deva" lang="ne" aria-live="polite"></p><div class="row"><button class="btn line" id="another">Another line</button><span data-release="write"></span></div></div>
+<div class="uni"><small>Universal model</small><p class="word" id="uni-word" aria-live="polite"></p><ul id="scripts"></ul><div class="row"><button class="btn line" id="uni-next">Another word</button><span data-release="universal"></span></div></div></div>
+<p class="note">These lines are samples written by hand. The models’ own output will replace them once they are published.</p>
+</div></section>
+</main>
+<footer><div class="bg" id="foot-art"></div><div class="end"><h2>Together, they hold a conversation</h2><a class="btn" data-link="agent" href="https://github.com/paudel-apil/nepali-voice">See the voice agent</a><nav aria-label="Elsewhere"><a data-link="github" href="https://github.com/paudel-apil">GitHub</a><a data-link="portfolio" href="https://paudel-apil.github.io">Portfolio</a></nav><small>Made by Apil Paudel</small></div></footer>
+<script src="js/words.js"></script>
+<script src="js/content.js"></script>
+<script src="js/art.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
