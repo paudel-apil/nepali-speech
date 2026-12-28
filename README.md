@@ -21,6 +21,7 @@ Everything you are likely to change is in `js/content.js`.
 - **Diarization:** replace `WHO.turns` with the model's output: who speaks, from when, to when, and what they say.
 - **Transliteration:** replace the sample lines in `WRITE` and `UNIVERSAL`.
 - **Models:** write the address in `RELEASE` and a "Get the model" button appears.
+- **Work in progress card:** change `SITE.progress` to `false` when the models are out, and the card under the titles disappears.
 - **Name:** `SITE.name`. The large lettering at the foot of the home page is drawn from `js/words.js`.
 
 If the site's address changes, update it in the `og:url`, `og:image` and `canonical` lines of both pages, so shared links keep showing the picture.

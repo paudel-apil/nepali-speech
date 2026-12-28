@@ -68,5 +68,6 @@ const playButton=(b,on,what)=>{b.innerHTML=on?PAUSE:PLAY;b.setAttribute('aria-la
 function scrub(el,p){const to=e=>{const r=el.getBoundingClientRect();p.seek((e.clientX-r.left)/r.width*p.seconds)};el.addEventListener('pointerdown',e=>{if(e.button)return;to(e);if(e.pointerType!=='touch'){el.setPointerCapture(e.pointerId);el.onpointermove=to}});const stop=()=>el.onpointermove=null;el.addEventListener('pointerup',stop);el.addEventListener('pointercancel',stop);
   el.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(d){e.preventDefault();p.seek(p.t+d*p.seconds/20)}else if(e.key==='Home'||e.key==='End'){e.preventDefault();p.seek(e.key==='Home'?0:p.seconds)}})}
 const slide=(el,t,s)=>{el.setAttribute('aria-valuenow',Math.round(t/s*100));el.setAttribute('aria-valuetext',`${mmss(t)} of ${mmss(s)}`)};
+if(!SITE.progress)$$('.wip').forEach(e=>e.remove());
 for(const e of $$('[data-name]'))e.textContent=SITE.name;for(const k of ['github','agent','portfolio'])for(const e of $$(`[data-link=${k}]`))e.href=SITE[k];
 for(const e of $$('[data-release]')){const u=RELEASE[e.dataset.release];if(u)e.innerHTML=`<a class="btn line" href="${u}">Get the model</a>`;else e.remove()}
