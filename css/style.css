@@ -19,6 +19,8 @@ nav{display:flex;gap:clamp(18px,2.3vw,32px)}.bar nav a,footer nav a{display:inli
 .round{flex:none;width:clamp(64px,5.3vw,76px);aspect-ratio:1;border-radius:50%;background:var(--red);display:grid;place-items:center}.round svg{width:28px;fill:var(--black)}.round:hover{background:var(--bone)}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}.time{flex:1;font-variant-numeric:tabular-nums;white-space:nowrap}.note{color:var(--rose)}
 .head{display:flex;gap:24px 80px;align-items:end;justify-content:space-between}.head h2{white-space:nowrap}.head p{width:min(620px,50%);font-size:clamp(20px,1.75vw,25px);line-height:1.45}.head.tall{align-items:start}.head .long{font-size:clamp(18px,1.55vw,22px)}
+/* the card under the title while the models are not out */
+.wip{display:flex;align-items:center;gap:18px;width:min(440px,100%);padding:16px 20px 14px;background:var(--black);border:2px solid var(--red);line-height:1.35}.wip svg{flex:none;width:56px;fill:none;stroke-width:4}.wip circle:nth-child(1){stroke:var(--wine)}.wip circle:nth-child(2){stroke:var(--red)}.wip circle:nth-child(3){stroke:var(--rose)}.wip circle:nth-child(4){fill:var(--bone)}.wip b{display:block;font:400 clamp(23px,1.9vw,27px)/1.2 var(--serif);margin-bottom:3px}.wip span{font-size:clamp(16px,1.25vw,18px)}.title{display:grid;gap:clamp(20px,2.2vw,32px);justify-items:start}
 /* opening */
 .hero{height:max(620px,min(100svh,62.5vw));max-height:1000px;display:flex;flex-direction:column;justify-content:space-between}
 .lead{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,1.8vw,26px);justify-items:start;padding:0 clamp(20px,4.2vw,60px) clamp(36px,4.2vw,60px)}.lead p{font-size:clamp(20px,1.8vw,26px);line-height:1.4;width:min(440px,100%)}
@@ -57,6 +59,7 @@ footer.small{min-height:0;border-top:2px solid var(--line);padding-block:24px}.s
   .dock{grid-template-columns:56px minmax(0,1fr) auto;gap:12px 16px;padding-block:14px}.dock .wave{grid-column:1/-1;grid-row:2;height:48px}.dock small{display:none}.dock p{font-size:18px}
   .bars div{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.track{grid-row:2}.track i{height:40px}.bars b{grid-column:1/-1}
 }
+@media(max-width:359px){.hero{height:900px}.wip svg{display:none}}
 @media(max-width:430px){#listen .facts,.voices-page .facts{display:grid}}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.four a:hover .art svg{transform:scale(1.07)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

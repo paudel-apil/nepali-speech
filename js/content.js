@@ -4,7 +4,9 @@
      Until then a demo runs as a silent preview, and the page says so.
    - Models: write the address in RELEASE and its link appears.
    ------------------------------------------------------------------ */
-const SITE={name:'आवाज',github:'https://github.com/paudel-apil',agent:'https://github.com/paudel-apil/nepali-voice',portfolio:'https://paudel-apil.github.io'};
+const SITE={name:'आवाज',
+ progress:true, // the "Work in progress" card under the titles. Change to false when the models are out.
+ github:'https://github.com/paudel-apil',agent:'https://github.com/paudel-apil/nepali-voice',portfolio:'https://paudel-apil.github.io'};
 const RELEASE={listen:'',speak:'',who:'',write:'',universal:''};
 
 /* Speech recognition: at is when each word starts, in seconds. Leave it out and the words are spread evenly. */
