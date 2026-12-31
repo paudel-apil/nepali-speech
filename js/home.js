@@ -9,7 +9,7 @@ const mouth=new Echo($('#speak-art'),{word:'bol',quiet:[C.wine,C.w2],bright:[C.w
 {const words=LISTEN.text.split(' '),tot=words.reduce((a,x)=>a+x.length+1,0);let c=0;const at=LISTEN.at||words.map(x=>{const t=c/tot*(LISTEN.seconds-.5)+.15;c+=x.length+1;return t});
  const box=$('#heard'),W=new Wave($('#wave'));box.innerHTML=words.map(()=>'<span></span>').join('');[...box.children].forEach((e,i)=>e.textContent=words[i]);const b=$('#listen-play'),bar=$('#wave');
  const p=new Player({audio:LISTEN.audio,seconds:LISTEN.seconds,state:on=>playButton(b,on,'the recording'),tick:(t,s)=>{W.at(t/s);slide(bar,t,s);$('#listen-time').textContent=`${mmss(t)} / ${mmss(s)}`;const i=t>=s-.02?words.length:at.filter(a=>a<=t).length-1;[...box.children].forEach((e,j)=>e.className=j<i?'':j===i?'now':'yet')}});
- playButton(b,false,'the recording');b.onclick=()=>p.toggle();scrub(bar,p);p.seek(LISTEN.seconds*.48);if(p.silent)$('#listen-note').hidden=false;
+ playButton(b,false,'the recording');const start=LISTEN.seconds*.48;b.onclick=()=>{if(p.t===start)p.seek(0);p.toggle()};scrub(bar,p);p.seek(start);if(p.silent)$('#listen-note').hidden=false;
  $('#hero-go').onclick=e=>{e.preventDefault();$('#listen').scrollIntoView({behavior:still.matches?'auto':'smooth'});p.seek(0);p.play()}}
 
 /* Speak */
@@ -17,7 +17,7 @@ const mouth=new Echo($('#speak-art'),{word:'bol',quiet:[C.wine,C.w2],bright:[C.w
  const vs=VOICES.slice(0,3),col=['red','rose','bone'];$('#voices').insertAdjacentHTML('afterbegin',vs.map((v,i)=>`<label class="voice ${col[i]}"><input type="radio" name="voice" value="${i}"${i?'':' checked'}>${mark(v,5)}<b>${v.name}</b></label>`).join(''));
  $('#moods').innerHTML=SPEAK.moods.map((m,i)=>`<label><input type="radio" name="mood" value="${m}"${i?'':' checked'}><span>${m}</span></label>`).join('');
  const b=$('#say'),n=$('#say-note');let p;
- b.onclick=()=>{if(p?.on)return p.pause();const v=vs[+$('[name=voice]:checked').value],secs=Math.max(1.5,f.value.trim().length/v.pace);p=new Player({audio:f.value.trim()===SPEAK.text?v.audio:'',seconds:secs,tick:(t,s)=>f.parentNode.style.setProperty('--p',t/s),state:on=>{mouth.loud=on;b.innerHTML=(on?PAUSE+'Stop':PLAY+'Say it')}});n.textContent=p.silent?`${v.name} would take about ${secs.toFixed(0)} seconds. You’ll hear it once the model is published.`:'';p.play()};b.innerHTML=PLAY+'Say it'}
+ b.onclick=()=>{if(p?.on)return p.pause();const v=vs[+$('[name=voice]:checked').value],secs=Math.max(1.5,f.value.trim().length/v.pace);p=new Player({audio:f.value.trim()===SPEAK.text&&$('[name=mood]:checked').value===SPEAK.moods[0]?v.audio:'',seconds:secs,tick:(t,s)=>f.parentNode.style.setProperty('--p',t/s),state:on=>{mouth.loud=on;b.innerHTML=(on?PAUSE+'Stop':PLAY+'Say it')}});n.textContent=p.silent?`A silent preview: only the sample line in the ${SPEAK.moods[0]} mood is recorded here. ${v.name} would take about ${secs.toFixed(0)} seconds to say this.`:'';p.play()};b.innerHTML=PLAY+'Say it'}
 
 /* Who? */
 {const cv=$('#ribbons'),cols=[C.red,C.rose,C.bone],D=WHO.seconds,sp=cols.map((_,i)=>WHO.turns.filter(t=>t.who===i).map(t=>[t.from/D,t.to/D]));let head,ph=0;

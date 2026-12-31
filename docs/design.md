@@ -41,8 +41,8 @@ Support tones, never used for text: #1f0a10, #2e0b15 and #571024 (quiet rings), 
 ## Still to decide
 - The site's name. आवाज is a stand-in.
 - Which scripts the universal model supports, and in which direction.
-- Real clips for recognition, diarization and transliteration. The current ones are samples.
+- Real clips for diarization and transliteration. The current ones are samples.
 
-The voice scores in `js/content.js` come from the published nepali_tts model page.
+The voice scores in `js/content.js` come from the published [nepali_tts](https://huggingface.co/paudelapil/nepali_tts) model page.
 
 Fonts are under the SIL Open Font License.

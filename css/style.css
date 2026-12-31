@@ -63,3 +63,4 @@ footer.small{min-height:0;border-top:2px solid var(--line);padding-block:24px}.s
 @media(max-width:430px){#listen .facts,.voices-page .facts{display:grid}}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.four a:hover .art svg{transform:scale(1.07)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:899px){#listen .facts{display:grid}}
