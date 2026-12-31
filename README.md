@@ -45,6 +45,8 @@ Everything you are likely to change is in `js/content.js`.
 - **Work in progress card:** change `SITE.progress` to `false` when every model is out, and the card on the home page disappears.
 - **Name:** `SITE.name`. The large lettering at the foot of the home page is drawn from `js/words.js`.
 
+After changing a file in `js/` or `css/`, raise the `?v=` number on its links in both pages. Browsers keep old copies for 10 minutes, and a new number makes them fetch the new file.
+
 If the site's address changes, update it in the `og:url`, `og:image` and `canonical` lines of both pages, so shared links keep showing the picture.
 
 ## Files
