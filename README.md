@@ -38,7 +38,8 @@ Then open http://localhost:8000.
 Everything you are likely to change is in `js/content.js`.
 
 - **Recordings:** files live in `audio/`, and `audio` in `js/content.js` holds each path. A demo without one runs as a silent preview and the page says so.
-- **Word timing:** for the speech recognition demo, `LISTEN.at` lists when each word starts, in seconds.
+- **Speech recognition clips:** each entry in `LISTEN` is a clip to choose from. `text` is what the model wrote and `at` lists when each word starts, in seconds.
+- **Speech synthesis lines:** each entry in `SPEAK.lines` needs a recording for the first three voices in every mood, named `audio/speak/<voice>-<line>-<mood>.mp3`.
 - **Diarization:** replace `WHO.turns` with the model's output: who speaks, from when, to when, and what they say.
 - **Transliteration:** replace the sample lines in `WRITE` and `UNIVERSAL`.
 - **Models:** write the address in `RELEASE` and a "Get the model" button appears.
@@ -58,7 +59,7 @@ If the site's address changes, update it in the `og:url`, `og:image` and `canoni
 | `js/art.js` | Echo lettering, voice marks, ribbons and the player |
 | `js/home.js`, `js/voices.js` | How each page behaves |
 | `css/style.css` | Colours, type and layout |
-| `audio/` | The recordings, all made with nepali_tts |
+| `audio/` | The recordings. All are made with nepali_tts, except four clips in `audio/listen/` (home, earth, mosquito, rumours), which are real people from Google's [FLEURS](https://huggingface.co/datasets/google/fleurs), CC BY 4.0, with the volume adjusted |
 | `docs/design.md` | The design rules |
 
 Lettering is drawn from Rozha One. Fonts load from Google Fonts and are under the SIL Open Font License.

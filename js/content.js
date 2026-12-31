@@ -9,12 +9,34 @@ const SITE={name:'आवाज',
  github:'https://github.com/paudel-apil',agent:'https://github.com/paudel-apil/nepali-voice',portfolio:'https://paudel-apil.github.io'};
 const RELEASE={listen:'https://huggingface.co/paudelapil/nepali_asr',speak:'https://huggingface.co/paudelapil/nepali_tts',who:'',write:'',universal:''};
 
-/* Speech recognition: at is when each word starts, in seconds. Leave it out and the words are spread evenly.
-   The clip is the Male voice from nepali_tts; the text and times are what nepali_asr wrote down for it. */
-const LISTEN={audio:'audio/listen.mp3',seconds:5.48,text:'आज काठमाडौँको मौसम अलि चिसो छ त्यसैले न्यानो लुगा लगाएर बाहिर जानुहोस्',at:[0.2, 0.56, 1.36, 1.8, 2.08, 2.52, 2.92, 3.44, 3.8, 4.12, 4.56, 4.92]};
+/* Speech recognition: each clip is a button. text is what nepali_asr wrote down, mistakes included.
+   at is when each word starts, in seconds. Leave it out and the words are spread evenly. */
+const LISTEN=[
+ {name:'The weather',audio:'audio/listen/weather.mp3',seconds:5.48,note:'Read by the Male voice from Speak.',
+  text:'आज काठमाडौँको मौसम अलि चिसो छ त्यसैले न्यानो लुगा लगाएर बाहिर जानुहोस्',
+  at:[0.2, 0.56, 1.36, 1.8, 2.08, 2.52, 2.92, 3.44, 3.8, 4.12, 4.56, 4.92]},
+ {name:'Home',audio:'audio/listen/home.mp3',seconds:4.92,note:'A real person, from FLEURS.',
+  text:'मध्यपूर्वको न्यानो मौसममा घर त्यति महत्त्वपूर्ण थिएन',
+  at:[0.72, 1.68, 2.12, 2.68, 3.0, 3.36, 4.12]},
+ {name:'The Earth',audio:'audio/listen/earth.mp3',seconds:8.4,note:'A real person, from FLEURS.',
+  text:'यो समझदार देखिन्छ किनभने पृथ्वीले यो चलिरहेको जस्तो महसुस गर्दैन गर्छ त',
+  at:[0.4, 0.68, 1.44, 1.96, 2.68, 3.64, 4.0, 4.92, 5.32, 5.88, 6.76, 7.24]},
+ {name:'Mosquitoes',audio:'audio/listen/mosquito.mp3',seconds:5.76,note:'A real person, from FLEURS.',
+  text:'सुँगुरहरू यो रोगका वाहक हुन्छन् र त्यसपछि यो लामखुट्टे हुँदै मानवमा सर्छ',
+  at:[0.68, 1.56, 1.76, 2.16, 2.52, 2.84, 3.12, 3.64, 3.8, 4.4, 4.6, 5.04]},
+ {name:'Rumours, with mistakes',audio:'audio/listen/rumours.mp3',seconds:5.4,note:'A real person, from FLEURS. The model misheard two words: they said अफवाहहरूलाई and बकवास.',
+  text:'उनले अखुवाहरूलाई राजनीतिक बकुवास र मूर्खताका रूपमा उल्लेख गरे',
+  at:[0.68, 1.2, 2.24, 2.84, 3.36, 3.44, 4.0, 4.32, 4.72]}
+];
 
-/* Speech synthesis. The recordings in VOICES say this line in the first mood. */
-const SPEAK={text:'नमस्ते, म तपाईंलाई के सहयोग गर्न सक्छु?',moods:['Plain','Happy','Sad','Surprised']};
+/* Speech synthesis. Every line is recorded by the first three voices in every mood:
+   audio/speak/<voice id>-<line id>-<mood in lower case>.mp3 */
+const SPEAK={lines:[
+ {id:'greeting',name:'Greeting',text:'नमस्ते, म तपाईंलाई के सहयोग गर्न सक्छु?'},
+ {id:'thanks',name:'Thanks',text:'तपाईंको प्रश्नको लागि धन्यवाद, म छोटकरीमा भन्छु।'},
+ {id:'tea',name:'Tea',text:'भोलि बिहान दस बजे चिया पसलमा भेटौँ है!'},
+ {id:'momo',name:'Momo',text:'मलाई मोमो धेरै मन पर्छ, तपाईंलाई नि?'}
+],moods:['Plain','Happy','Sad','Surprised']};
 
 /* Diarization: who speaks, from when, to when, in seconds */
 const WHO={audio:'',seconds:20,turns:[
@@ -39,7 +61,7 @@ const UNIVERSAL=[
 ];
 
 /* The voices, with their published test scores:
-   error = wrong characters in %, pace = characters a second, natural = UTMOS score */
+   error = wrong characters in %, pace = characters a second, natural = UTMOS score. audio is the Greeting line, for the voices page. */
 const VOICES=[
  {id:'rasa_Female',name:'Rasa, female',error:2.7,pace:9.8,natural:3.28,audio:'audio/voices/rasa_Female.mp3'},
  {id:'rasa_Male',name:'Rasa, male',error:3.7,pace:11.0,natural:3.38,audio:'audio/voices/rasa_Male.mp3'},

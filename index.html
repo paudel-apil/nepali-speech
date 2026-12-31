@@ -16,7 +16,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600&family=Anek+Devanagari:wght@400;600&family=Anek+Gujarati:wght@600&family=Anek+Tamil:wght@600&family=Anek+Telugu:wght@600&family=Mukta+Mahee:wght@600&family=Rozha+One&display=swap">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to the content</a>
@@ -31,17 +31,19 @@
 </nav>
 
 <section id="listen" class="pad"><div class="in">
-<div class="head"><h2>Listen</h2><p>Press play and watch speech recognition write down spoken Nepali, word by word.</p></div>
+<div class="head"><h2>Listen</h2><p>Pick a recording and watch speech recognition write down spoken Nepali, word by word.</p></div>
+<div class="moods" id="clips" role="radiogroup" aria-label="Recording"></div>
 <div class="wave" id="wave" role="slider" tabindex="0" aria-label="Position in the recording" aria-valuemin="0" aria-valuemax="100"></div>
 <p class="heard" id="heard" lang="ne"></p>
 <div class="row"><button class="round" id="listen-play"></button><b class="time" id="listen-time"></b><span data-release="listen"></span></div>
-<p class="note">The clip is read by the Male voice from Speak. The words, and when they appear, are the model’s own output.</p>
+<p class="note"><span id="clip-note" aria-live="polite"></span> The words, and when they appear, are the model’s own output. Real recordings: <a href="https://huggingface.co/datasets/google/fleurs">FLEURS</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, volume adjusted.</p>
 <p class="note" id="listen-note" hidden>A silent preview for now.</p>
 <div class="facts"><div><b>250+ hours</b><span>of Nepali speech it was fine-tuned on</span></div><div><b>19% fewer</b><span>wrong words than the model it started from, on 31 minutes of real phone calls</span></div><div><b>0.05 seconds</b><span>to write down a three-second clip on a GPU</span></div></div>
 </div></section>
 
 <section id="speak" class="wine"><div class="bg" id="speak-art"></div><div class="desk">
-<h2>Speak</h2><p>Write a line in Nepali. Choose who says it, and how.</p>
+<h2>Speak</h2><p>Pick a line, who says it, and how.</p>
+<div class="moods" id="lines" role="radiogroup" aria-label="Line"></div>
 <div class="field"><label class="hide" for="line">A line in Nepali</label><textarea id="line" lang="ne" rows="1" maxlength="150" spellcheck="false"></textarea></div>
 <div class="voices" id="voices" role="radiogroup" aria-label="Voice"><a class="voice" href="voices.html"><i>+21</i><b>All voices</b></a></div>
 <div class="moods" id="moods" role="radiogroup" aria-label="Mood"></div>
@@ -62,9 +64,9 @@
 </div></section>
 </main>
 <footer><div class="bg" id="foot-art"></div><div class="end"><h2>Together, they hold a conversation</h2><a class="btn" data-link="agent" href="https://github.com/paudel-apil/nepali-voice">See the voice agent</a><nav aria-label="Elsewhere"><a data-link="github" href="https://github.com/paudel-apil">GitHub</a><a data-link="portfolio" href="https://paudel-apil.github.io">Portfolio</a></nav><small>Made by Apil Paudel</small></div></footer>
-<script src="js/words.js?v=2"></script>
-<script src="js/content.js?v=2"></script>
-<script src="js/art.js?v=2"></script>
-<script src="js/home.js?v=2"></script>
+<script src="js/words.js?v=3"></script>
+<script src="js/content.js?v=3"></script>
+<script src="js/art.js?v=3"></script>
+<script src="js/home.js?v=3"></script>
 </body>
 </html>
