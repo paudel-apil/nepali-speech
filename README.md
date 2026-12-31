@@ -2,14 +2,20 @@
 
 A site for Nepali speech and language models: speech recognition, speech synthesis, speaker diarization and transliteration.
 
+[![Nepali, out loud](preview.png)](https://paudel-apil.github.io/nepali-speech/)
+
+**[Open the site](https://paudel-apil.github.io/nepali-speech/)**
+
 ## The models
 
-| Model | Status |
-|---|---|
-| Speech recognition | Out: [nepali_asr](https://huggingface.co/paudelapil/nepali_asr) |
-| Speech synthesis, 24 voices | Out: [nepali_tts](https://huggingface.co/paudelapil/nepali_tts) |
-| Speaker diarization | In progress; the demo is a sample |
-| Transliteration | In progress; the demo is a sample |
+| Model | Get it | Demo |
+|---|---|---|
+| Speech recognition | [nepali_asr](https://huggingface.co/paudelapil/nepali_asr) | [Watch it write down a clip](https://paudel-apil.github.io/nepali-speech/#listen) |
+| Speech synthesis, 24 voices | [nepali_tts](https://huggingface.co/paudelapil/nepali_tts) | [Hear a line](https://paudel-apil.github.io/nepali-speech/#speak) or [all 24 voices](https://paudel-apil.github.io/nepali-speech/voices.html) |
+| Speaker diarization | In progress | [Sample only](https://paudel-apil.github.io/nepali-speech/#who) |
+| Transliteration | In progress | [Sample only](https://paudel-apil.github.io/nepali-speech/#write) |
+
+The speech demos play recordings made with the models; nothing runs live in the browser.
 
 Test scores, training data and limitations are on each model's page.
 
