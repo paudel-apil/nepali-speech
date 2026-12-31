@@ -21,7 +21,7 @@
 <body class="home">
 <a class="skip" href="#main">Skip to the content</a>
 <div class="hero"><div class="bg" id="hero-art"></div><header class="bar"><a class="logo" href="#main" lang="ne" data-name>आवाज</a><nav aria-label="Main"><a href="#main#models">Models</a><a href="voices.html">Voices</a><a data-link="github" href="https://github.com/paudel-apil">GitHub</a></nav></header>
-<div class="lead"><h1>Nepali,<br>out loud</h1><aside class="wip" aria-label="Work in progress"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="11"/><circle cx="32" cy="32" r="3"/></svg><div><b>Work in progress</b><span>The models and recordings aren’t out yet. The demos below are silent previews.</span></div></aside><p>Models that hear Nepali, say it, tell voices apart and carry it between scripts.</p><a class="btn" id="hero-go" href="#listen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg>Watch it listen</a></div></div>
+<div class="lead"><h1>Nepali,<br>out loud</h1><aside class="wip" aria-label="Work in progress"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="11"/><circle cx="32" cy="32" r="3"/></svg><div><b>Work in progress</b><span>Listen and Speak are out. Who? and Write are still on the way, so their demos are samples.</span></div></aside><p>Models that hear Nepali, say it, tell voices apart and carry it between scripts.</p><a class="btn" id="hero-go" href="#listen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg>Watch it listen</a></div></div>
 <main id="main">
 <nav class="four" id="models" aria-label="The four kinds of model">
 <a href="#listen"><span class="art" data-poster="sun"></span><span class="cap"><b>Listen</b><small>Speech recognition</small></span></a>
@@ -35,8 +35,9 @@
 <div class="wave" id="wave" role="slider" tabindex="0" aria-label="Position in the recording" aria-valuemin="0" aria-valuemax="100"></div>
 <p class="heard" id="heard" lang="ne"></p>
 <div class="row"><button class="round" id="listen-play"></button><b class="time" id="listen-time"></b><span data-release="listen"></span></div>
-<p class="note" id="listen-note" hidden>A silent preview for now. The recording arrives with the model.</p>
-<div class="facts"><div><b>250+ hours</b><span>of Nepali speech it was fine-tuned on</span></div><div><b>0.1 seconds</b><span>to write down a three-second clip on a GPU</span></div></div>
+<p class="note">The clip is read by the Male voice from Speak. The words, and when they appear, are the model’s own output.</p>
+<p class="note" id="listen-note" hidden>A silent preview for now.</p>
+<div class="facts"><div><b>250+ hours</b><span>of Nepali speech it was fine-tuned on</span></div><div><b>19% fewer</b><span>wrong words than the model it started from, on 31 minutes of real phone calls</span></div><div><b>0.05 seconds</b><span>to write down a three-second clip on a GPU</span></div></div>
 </div></section>
 
 <section id="speak" class="wine"><div class="bg" id="speak-art"></div><div class="desk">

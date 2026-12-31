@@ -5,14 +5,15 @@
    - Models: write the address in RELEASE and its link appears.
    ------------------------------------------------------------------ */
 const SITE={name:'आवाज',
- progress:true, // the "Work in progress" card under the titles. Change to false when the models are out.
+ progress:true, // the "Work in progress" card on the home page. Change to false when every model is out.
  github:'https://github.com/paudel-apil',agent:'https://github.com/paudel-apil/nepali-voice',portfolio:'https://paudel-apil.github.io'};
-const RELEASE={listen:'',speak:'',who:'',write:'',universal:''};
+const RELEASE={listen:'https://huggingface.co/paudelapil/nepali_asr',speak:'https://huggingface.co/paudelapil/nepali_tts',who:'',write:'',universal:''};
 
-/* Speech recognition: at is when each word starts, in seconds. Leave it out and the words are spread evenly. */
-const LISTEN={audio:'',seconds:7,text:'आज काठमाडौंको मौसम अलि चिसो छ, त्यसैले न्यानो लुगा लगाएर बाहिर जानुहोस्।',at:null};
+/* Speech recognition: at is when each word starts, in seconds. Leave it out and the words are spread evenly.
+   The clip is the Male voice from nepali_tts; the text and times are what nepali_asr wrote down for it. */
+const LISTEN={audio:'audio/listen.mp3',seconds:5.48,text:'आज काठमाडौँको मौसम अलि चिसो छ त्यसैले न्यानो लुगा लगाएर बाहिर जानुहोस्',at:[0.2, 0.56, 1.36, 1.8, 2.08, 2.52, 2.92, 3.44, 3.8, 4.12, 4.56, 4.92]};
 
-/* Speech synthesis */
+/* Speech synthesis. The recordings in VOICES say this line in the first mood. */
 const SPEAK={text:'नमस्ते, म तपाईंलाई के सहयोग गर्न सक्छु?',moods:['Plain','Happy','Sad','Surprised']};
 
 /* Diarization: who speaks, from when, to when, in seconds */
@@ -40,28 +41,28 @@ const UNIVERSAL=[
 /* The voices, with their published test scores:
    error = wrong characters in %, pace = characters a second, natural = UTMOS score */
 const VOICES=[
- {id:'rasa_Female',name:'Rasa, female',error:2.7,pace:9.8,natural:3.28,audio:''},
- {id:'rasa_Male',name:'Rasa, male',error:3.7,pace:11.0,natural:3.38,audio:''},
- {id:'ne_Male',name:'Male',error:2.6,pace:11.4,natural:2.91,audio:''},
- {id:'ivr_S4256923500327821',name:'Speaker 7821',error:3.7,pace:9.8,natural:2.77,audio:''},
- {id:'ivr_S4256993600327187',name:'Speaker 7187',error:3.5,pace:10.8,natural:2.79,audio:''},
- {id:'ivr_S4257015800301515',name:'Speaker 1515',error:4.0,pace:11.4,natural:2.52,audio:''},
- {id:'ivr_S4257121500339169',name:'Speaker 9169',error:4.1,pace:10.8,natural:2.64,audio:''},
- {id:'ivr_S4257607000303938',name:'Speaker 3938',error:3.9,pace:10.8,natural:2.81,audio:''},
- {id:'ivr_S4257607600384660',name:'Speaker 4660',error:3.7,pace:10.4,natural:2.81,audio:''},
- {id:'ivr_S4258045700390584',name:'Speaker 0584',error:5.8,pace:11.5,natural:2.30,audio:''},
- {id:'ivr_S4258052200390134',name:'Speaker 0134',error:3.5,pace:10.7,natural:2.72,audio:''},
- {id:'ivr_S4258070000390574',name:'Speaker 0574',error:4.0,pace:10.8,natural:2.35,audio:''},
- {id:'ivr_S4258147000367444',name:'Speaker 7444',error:3.0,pace:9.9,natural:2.68,audio:''},
- {id:'ivr_S4258148200398701',name:'Speaker 8701',error:3.9,pace:9.9,natural:2.47,audio:''},
- {id:'ivr_S4258174000316342',name:'Speaker 6342',error:4.2,pace:10.5,natural:2.76,audio:''},
- {id:'ivr_S4259031200302942',name:'Speaker 2942',error:3.3,pace:10.3,natural:2.83,audio:''},
- {id:'ivr_S4259279700316061',name:'Speaker 6061',error:3.5,pace:10.2,natural:2.79,audio:''},
- {id:'ivr_S4259311700374147',name:'Speaker 4147',error:3.4,pace:10.3,natural:2.86,audio:''},
- {id:'ivr_S4259329100365878',name:'Speaker 5878',error:4.1,pace:10.4,natural:2.62,audio:''},
- {id:'ivr_S4259338500382681',name:'Speaker 2681',error:3.4,pace:10.6,natural:2.93,audio:''},
- {id:'ivr_S4259382400392883',name:'Speaker 2883',error:3.5,pace:10.8,natural:2.63,audio:''},
- {id:'ivr_S4259408000357437',name:'Speaker 7437',error:3.0,pace:10.1,natural:3.04,audio:''},
- {id:'ivr_S4259447300361272',name:'Speaker 1272',error:2.7,pace:9.9,natural:2.97,audio:''},
- {id:'ivr_S4259853400383982',name:'Speaker 3982',error:3.1,pace:10.0,natural:2.55,audio:''}
+ {id:'rasa_Female',name:'Rasa, female',error:2.7,pace:9.8,natural:3.28,audio:'audio/voices/rasa_Female.mp3'},
+ {id:'rasa_Male',name:'Rasa, male',error:3.7,pace:11.0,natural:3.38,audio:'audio/voices/rasa_Male.mp3'},
+ {id:'ne_Male',name:'Male',error:2.6,pace:11.4,natural:2.91,audio:'audio/voices/ne_Male.mp3'},
+ {id:'ivr_S4256923500327821',name:'Speaker 7821',error:3.7,pace:9.8,natural:2.77,audio:'audio/voices/ivr_S4256923500327821.mp3'},
+ {id:'ivr_S4256993600327187',name:'Speaker 7187',error:3.5,pace:10.8,natural:2.79,audio:'audio/voices/ivr_S4256993600327187.mp3'},
+ {id:'ivr_S4257015800301515',name:'Speaker 1515',error:4.0,pace:11.4,natural:2.52,audio:'audio/voices/ivr_S4257015800301515.mp3'},
+ {id:'ivr_S4257121500339169',name:'Speaker 9169',error:4.1,pace:10.8,natural:2.64,audio:'audio/voices/ivr_S4257121500339169.mp3'},
+ {id:'ivr_S4257607000303938',name:'Speaker 3938',error:3.9,pace:10.8,natural:2.81,audio:'audio/voices/ivr_S4257607000303938.mp3'},
+ {id:'ivr_S4257607600384660',name:'Speaker 4660',error:3.7,pace:10.4,natural:2.81,audio:'audio/voices/ivr_S4257607600384660.mp3'},
+ {id:'ivr_S4258045700390584',name:'Speaker 0584',error:5.8,pace:11.5,natural:2.30,audio:'audio/voices/ivr_S4258045700390584.mp3'},
+ {id:'ivr_S4258052200390134',name:'Speaker 0134',error:3.5,pace:10.7,natural:2.72,audio:'audio/voices/ivr_S4258052200390134.mp3'},
+ {id:'ivr_S4258070000390574',name:'Speaker 0574',error:4.0,pace:10.8,natural:2.35,audio:'audio/voices/ivr_S4258070000390574.mp3'},
+ {id:'ivr_S4258147000367444',name:'Speaker 7444',error:3.0,pace:9.9,natural:2.68,audio:'audio/voices/ivr_S4258147000367444.mp3'},
+ {id:'ivr_S4258148200398701',name:'Speaker 8701',error:3.9,pace:9.9,natural:2.47,audio:'audio/voices/ivr_S4258148200398701.mp3'},
+ {id:'ivr_S4258174000316342',name:'Speaker 6342',error:4.2,pace:10.5,natural:2.76,audio:'audio/voices/ivr_S4258174000316342.mp3'},
+ {id:'ivr_S4259031200302942',name:'Speaker 2942',error:3.3,pace:10.3,natural:2.83,audio:'audio/voices/ivr_S4259031200302942.mp3'},
+ {id:'ivr_S4259279700316061',name:'Speaker 6061',error:3.5,pace:10.2,natural:2.79,audio:'audio/voices/ivr_S4259279700316061.mp3'},
+ {id:'ivr_S4259311700374147',name:'Speaker 4147',error:3.4,pace:10.3,natural:2.86,audio:'audio/voices/ivr_S4259311700374147.mp3'},
+ {id:'ivr_S4259329100365878',name:'Speaker 5878',error:4.1,pace:10.4,natural:2.62,audio:'audio/voices/ivr_S4259329100365878.mp3'},
+ {id:'ivr_S4259338500382681',name:'Speaker 2681',error:3.4,pace:10.6,natural:2.93,audio:'audio/voices/ivr_S4259338500382681.mp3'},
+ {id:'ivr_S4259382400392883',name:'Speaker 2883',error:3.5,pace:10.8,natural:2.63,audio:'audio/voices/ivr_S4259382400392883.mp3'},
+ {id:'ivr_S4259408000357437',name:'Speaker 7437',error:3.0,pace:10.1,natural:3.04,audio:'audio/voices/ivr_S4259408000357437.mp3'},
+ {id:'ivr_S4259447300361272',name:'Speaker 1272',error:2.7,pace:9.9,natural:2.97,audio:'audio/voices/ivr_S4259447300361272.mp3'},
+ {id:'ivr_S4259853400383982',name:'Speaker 3982',error:3.1,pace:10.0,natural:2.55,audio:'audio/voices/ivr_S4259853400383982.mp3'}
 ];
